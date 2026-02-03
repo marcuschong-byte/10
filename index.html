@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💗</title>
+
+<style>
+body {
+  margin: 0;
+  background: pink;
+  font-family: 'Comic Sans MS', cursive;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.card-wrapper {
+  position: relative;
+}
+
+.card {
+  background: white;
+  width: 360px;
+  padding: 30px 20px 25px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* FLOWER FRAME (EVEN + CONNECTED) */
+.frame {
+  position: absolute;
+  inset: -32px;
+  pointer-events: none;
+}
+
+.frame span {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Top & Bottom */
+.frame .top, .frame .bottom {
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.frame .top { top: 0; }
+.frame .bottom { bottom: 0; }
+
+/* Left & Right */
+.frame .left, .frame .right {
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.frame .left { left: 0; }
+.frame .right { right: 0; }
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: hotpink;
+  color: white;
+}
+
+.no {
+  background: gray;
+  color: white;
+  position: fixed;
+}
+
+/* IMAGES */
+img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-top: 10px;
+}
+
+/* RESULT */
+#result {
+  display: none;
+}
+
+#result h2 {
+  color: hotpink;
+  margin-bottom: 10px;
+}
+
+/* RAIN */
+.rain {
+  position: fixed;
+  top: -40px;
+  font-size: 26px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-wrapper">
+
+  <!-- FLOWER FRAME -->
+  <div class="frame">
+    <div class="top"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+    <div class="bottom"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+    <div class="left"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+    <div class="right"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card" id="card">
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+
+    <img id="donkey" src="images/donkey.gif">
+
+    <div id="result">
+      <h2>YESSSSSSS!!! 🎉💖</h2>
+      <img src="images/roderick.jpg">
+    </div>
+
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - 80);
+  const y = Math.random() * (window.innerHeight - 40);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yesClicked() {
+  document.getElementById("donkey").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  startRain(["💖","💗","☁️","💘"]);
+}
+
+function startRain(emojis) {
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.className = "rain";
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 7000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
